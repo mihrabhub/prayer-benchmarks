@@ -1,0 +1,28 @@
+NOTICE — Scope of the MIT License & Protection of External Dependencies
+
+1. Scope of This Repository's License
+   The MIT License in the accompanying LICENSE file applies EXCLUSIVELY to the
+   benchmark scripts, configuration files, and documentation authored inside
+   this repository (`mihrabhub/prayer-benchmarks`).
+
+2. No Implied License, Waiver, or Relicensing of External Packages
+   Nothing in the MIT License for this repository grants any license, right,
+   exemption, waiver, or sublicense with respect to any external, installed,
+   or referenced software package, library, binary, or API.
+
+   In particular:
+   - `mihrab-prayer` (https://github.com/mihrabhub/mihrab-prayer) is NOT
+     licensed under the MIT License. It is separately licensed under the
+     **Mihrab Calibration Engine License 1.0**:
+     https://github.com/mihrabhub/mihrab-prayer/blob/main/LICENSE
+     Any installation, execution, integration, or redistribution of
+     `mihrab-prayer` remains strictly governed by its own license, including
+     its attribution, compliance, and update requirements.
+   - All other benchmarked libraries (`adhanpy`, `praytimes`, `islam`/`pyIslam`)
+     and public APIs (`AlAdhan API`) remain governed exclusively by their own
+     respective licenses and terms of service.
+
+3. Official National Calendars
+   Official prayer-time schedules fetched live during benchmark execution
+   remain the property of their respective national religious authorities and
+   are not redistributed by this repository.

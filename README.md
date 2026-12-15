@@ -150,3 +150,11 @@ Raw machine-readable results (including per-prayer breakdowns and 1900/2050/2100
 - Library documentation: [mihrabhub.com/prayer/library](https://mihrabhub.com/prayer/library)
 - Engine repository: [github.com/mihrabhub/mihrab-prayer](https://github.com/mihrabhub/mihrab-prayer)
 - Calibration verification: [github.com/mihrabhub/prayer-calibration](https://github.com/mihrabhub/prayer-calibration)
+
+---
+
+## License
+
+The benchmark scripts and documentation in this repository are licensed under the **MIT License** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
+
+**Important:** The MIT License applies **only** to the scripts in this repository. It does **not** grant any license or waiver for external packages installed via `pip` or referenced APIs. In particular, **`mihrab-prayer`** remains governed exclusively by the **[Mihrab Calibration Engine License 1.0](https://github.com/mihrabhub/mihrab-prayer/blob/main/LICENSE)**, and all third-party libraries remain governed by their own respective licenses.
