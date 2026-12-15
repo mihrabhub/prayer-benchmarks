@@ -1,10 +1,6 @@
 # prayer-benchmarks
 
-Independent, live, reproducible benchmark comparing open-source Islamic prayer-time libraries and public APIs against **live official national prayer-time calendars**.
-
-- **Zero stored official schedules:** No copyrighted ministry tables are committed to this repository. Every run fetches live official data directly from public endpoints and caches it locally in `.cache/` (gitignored).
-- **Polite networking:** Uses annual endpoints where available (1 request/city/year for Malaysia JAKIM, Kazakhstan Muftyat.kz, Lebanon Dar al-Fatwa, Syria Awqaf, and AlAdhan API), low concurrency (`max_workers=2`), and gentle pacing (`0.25s`).
-- **Fair configuration:** Every library is configured with its closest documented official calculation method and Asr madhab (`Hanafi` for Kazakhstan `KZ`, `Standard` elsewhere), with `tzdata` up to date (`Asia/Almaty = UTC+5` since March 2024) and nearest-minute rounding for `pyIslam`.
+Reproducible accuracy and speed benchmarks comparing Islamic prayer-time libraries and public APIs against live official national calendars, configured with each library's closest official method and Asr madhab per country.
 
 ---
 
