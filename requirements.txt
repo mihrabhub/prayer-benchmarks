@@ -1,0 +1,5 @@
+mihrab-prayer>=1.0.8
+adhanpy>=1.0.5
+praytimes>=1.0.1
+islam>=2.2.0
+tzdata>=2024.1
