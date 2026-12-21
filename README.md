@@ -14,8 +14,6 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 | **pyIslam (`islam`)** | `2.2.0` | Pure Python (offline) | Method `7` JAKIM/Kemenag (`MY`/`ID`), Method `8` Hanafi (`KZ`), Method `2` (`TR`/`LB`/`SY`/`IQ`), nearest-minute rounded |
 | **AlAdhan API** | Live HTTP | Public REST API (`api.aladhan.com`) | Method `17` JAKIM (`MY`), `20` Kemenag (`ID`), `13` Diyanet (`TR`), `3` MWL (`KZ`/`LB`/`SY`/`IQ`) + `school=1` for `KZ` |
 
-> **Note on PyPI `adhan` package:** Tested during setup and excluded from Eastern-hemisphere accuracy tables due to an upstream longitude sign bug in `adhan.calculations.compute_zuhr_utc` (`12 + abs(longitude)/15`), which shifts all Eastern-hemisphere cities by `2 × longitude / 15` hours.
-
 ---
 
 ## Live Official Sources (7 Countries, 28 Cities, 37,668 Official Prayer Times)
