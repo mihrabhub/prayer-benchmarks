@@ -8,9 +8,9 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 
 | Engine | Version | Type | Configuration per Country |
 | :--- | :--- | :--- | :--- |
-| **[mihrab-prayer](https://github.com/mihrabhub/mihrab-prayer)** | `1.0.8` | Rust-backed native Python extension (offline) | Auto-calibrated by `country_code` (`ID`, `IQ`, `KZ`, `LB`, `MY`, `SY`, `TR`) |
+| **[mihrab-prayer](https://github.com/mihrabhub/mihrab-prayer)** | `2.0.0` | Rust-backed native Python extension (offline) | Auto-calibrated by `country_code` (`ID`, `IQ`, `KZ`, `LB`, `MY`, `SY`, `TR`) |
 | **adhanpy** | `1.0.5` | Pure Python port of BatoulApps Adhan (offline) | `SINGAPORE` (`MY`/`ID`), `MUSLIM_WORLD_LEAGUE` (`TR`/`KZ`/`LB`/`SY`/`IQ`) + `Madhab.HANAFI` for `KZ` |
-| **praytimes** | `1.0.1` | Pure Python PrayTimes (offline) | `MWL` adjusted to `20°/18°` (`MY`/`ID`), `18°/15°` Hanafi (`KZ`), `18°/17°` (`TR`/`LB`/`SY`/`IQ`), `maghrib: 0 min` |
+| **praytimes** | `2.3.2` | Pure Python PrayTimes (offline) | `MWL` adjusted to `20°/18°` (`MY`/`ID`), `18°/15°` Hanafi (`KZ`), `18°/17°` (`TR`/`LB`/`SY`/`IQ`), `maghrib: 0 min` |
 | **pyIslam (`islam`)** | `2.2.0` | Pure Python (offline) | Method `7` JAKIM/Kemenag (`MY`/`ID`), Method `8` Hanafi (`KZ`), Method `2` (`TR`/`LB`/`SY`/`IQ`), nearest-minute rounded |
 | **AlAdhan API** | Live HTTP | Public REST API (`api.aladhan.com`) | Method `17` JAKIM (`MY`), `20` Kemenag (`ID`), `13` Diyanet (`TR`), `3` MWL (`KZ`/`LB`/`SY`/`IQ`) + `school=1` for `KZ` |
 
@@ -31,13 +31,13 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 
 ---
 
-## Accuracy Results (Run on 2026-12-15, Python 3.11.1)
+## Accuracy Results (Run on 2026-12-22, Python 3.11.1)
 
 ### Overall Combined (7 Countries — 28 Cities, 37,668 Live Official Times)
 
 | Engine | Times Evaluated | Exact (0 min) | ≤ 1 min | Full Day ≤ 1 min | MAE (min) | RMSE (min) | Max Error | Errors > 1 min |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **mihrab-prayer** | **37,668** | **70.01%** | **95.44%** | **87.05%** | **0.347** | **0.667** | **10 min** | **1,718** |
+| **mihrab-prayer** | **37,668** | **76.94%** | **96.08%** | **90.27%** | **0.271** | **0.596** | **10 min** | **1,475** |
 | **praytimes** | 37,668 | 14.90% | 33.77% | 0.00% | 3.820 | 8.831 | 121 min | 24,947 |
 | **pyIslam**\* | 37,512 | 14.30% | 30.88% | 2.30% | 3.175 | 5.448 | 105 min | 25,929 |
 | **AlAdhan API** | 37,668 | 14.12% | 30.39% | 5.07% | 3.910 | 6.232 | 38 min | 26,222 |
@@ -77,7 +77,7 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 #### Malaysia (`MY` — JAKIM e-Solat, 8,760 times)
 | Engine | Exact (0 min) | ≤ 1 min | Full Day ≤ 1 min | MAE (min) | Max Error | Errors > 1 min |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **mihrab-prayer** | **60.02%** | **97.23%** | **86.16%** | **0.428** | **2 min** | **243** |
+| **mihrab-prayer** | **89.81%** | **100.00%** | **100.00%** | **0.102** | **1 min** | **0** |
 | **adhanpy** | 3.07% | 22.13% | 0.00% | 3.521 | 13 min | 6,821 |
 | **praytimes** | 1.59% | 21.68% | 0.00% | 3.668 | 13 min | 6,861 |
 | **AlAdhan API** | 3.52% | 20.40% | 0.00% | 3.669 | 13 min | 6,973 |
@@ -116,10 +116,10 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 
 | Engine | 1 Day | 365 Days (1 Year) | 3,650 Days (10 Years) | Relative Speed (10 Years) |
 | :--- | ---: | ---: | ---: | ---: |
-| **mihrab-prayer** | 0.036 ms | **10.16 ms** | **96.09 ms** | **7.2× faster than adhanpy** |
-| **pyIslam** | **0.035 ms** | 10.65 ms | 134.28 ms | 5.2× faster than adhanpy |
-| **praytimes** | 0.138 ms | 66.13 ms | 461.01 ms | 1.5× faster than adhanpy |
-| **adhanpy** | 0.281 ms | 75.70 ms | 694.97 ms | 1.0× (baseline) |
+| **mihrab-prayer** | 0.016 ms | **5.15 ms** | **54.36 ms** | **6.6× faster than adhanpy** |
+| **pyIslam** | **0.019 ms** | 5.74 ms | 62.94 ms | 5.7× faster than adhanpy |
+| **praytimes** | 0.064 ms | 23.88 ms | 267.41 ms | 1.3× faster than adhanpy |
+| **adhanpy** | 0.087 ms | 32.97 ms | 359.45 ms | 1.0× (baseline) |
 
 ---
 
@@ -155,4 +155,4 @@ Raw machine-readable results (including per-prayer breakdowns and 1900/2050/2100
 
 The benchmark scripts and documentation in this repository are licensed under the **MIT License** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
 
-**Important:** The MIT License applies **only** to the scripts in this repository. It does **not** grant any license or waiver for external packages installed via `pip` or referenced APIs. In particular, **`mihrab-prayer`** remains governed exclusively by the **[Mihrab Calibration Engine License 1.0](https://github.com/mihrabhub/mihrab-prayer/blob/main/LICENSE)**, and all third-party libraries remain governed by their own respective licenses.
+**Important:** The MIT License applies **only** to the scripts in this repository. It does **not** grant any license or waiver for external packages installed via `pip` or referenced APIs. In particular, **`mihrab-prayer`** is licensed separately under the **[Mozilla Public License 2.0](https://github.com/mihrabhub/mihrab-prayer/blob/main/LICENSE)**, and all third-party libraries remain governed by their own respective licenses.
