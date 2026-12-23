@@ -13,11 +13,10 @@ NOTICE — Scope of the MIT License & Protection of External Dependencies
    In particular:
    - `mihrab-prayer` (https://github.com/mihrabhub/mihrab-prayer) is NOT
      licensed under the MIT License. It is separately licensed under the
-     **Mihrab Calibration Engine License 1.0**:
+     **Mozilla Public License 2.0**:
      https://github.com/mihrabhub/mihrab-prayer/blob/main/LICENSE
      Any installation, execution, integration, or redistribution of
-     `mihrab-prayer` remains strictly governed by its own license, including
-     its attribution, compliance, and update requirements.
+     `mihrab-prayer` remains governed by the Mozilla Public License 2.0.
    - All other benchmarked libraries (`adhanpy`, `praytimes`, `islam`/`pyIslam`)
      and public APIs (`AlAdhan API`) remain governed exclusively by their own
      respective licenses and terms of service.
