@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-22T07:45:16Z",
+  "generated_utc": "2026-12-26T09:08:52Z",
   "year": 2026,
   "python": "3.11.1",
   "versions": {
-    "mihrab-prayer": "2.0.0",
+    "mihrab-prayer": "3.0.0",
     "adhanpy": "1.0.5",
     "praytimes": "2.3.2",
     "pyIslam": "2.2.0"
@@ -716,18 +716,18 @@
     },
     "LB": {
       "mihrab_prayer": {
-        "times": 6570,
-        "days": 1095,
-        "exact_pct": 55.77,
-        "within1_pct": 97.18,
-        "within2_pct": 99.89,
+        "times": 6569,
+        "days": 1094,
+        "exact_pct": 55.78,
+        "within1_pct": 97.2,
+        "within2_pct": 99.91,
         "day_exact_pct": 4.66,
-        "day_within1_pct": 84.47,
-        "mae_min": 0.473,
-        "rmse_min": 0.739,
-        "max_err_min": 10,
-        "bias_min": 0.132,
-        "gt1_count": 185,
+        "day_within1_pct": 84.55,
+        "mae_min": 0.471,
+        "rmse_min": 0.729,
+        "max_err_min": 3,
+        "bias_min": 0.134,
+        "gt1_count": 184,
         "per_prayer": {
           "fajr": {
             "exact_pct": 42.65,
@@ -735,9 +735,9 @@
             "mae_min": 0.654
           },
           "sunrise": {
-            "exact_pct": 45.02,
-            "within1_pct": 99.27,
-            "mae_min": 0.564
+            "exact_pct": 45.06,
+            "within1_pct": 99.36,
+            "mae_min": 0.556
           },
           "dhuhr": {
             "exact_pct": 66.48,
@@ -762,18 +762,18 @@
         }
       },
       "adhanpy": {
-        "times": 6570,
-        "days": 1095,
+        "times": 6569,
+        "days": 1094,
         "exact_pct": 15.42,
-        "within1_pct": 38.57,
-        "within2_pct": 54.29,
+        "within1_pct": 38.58,
+        "within2_pct": 54.3,
         "day_exact_pct": 0.0,
         "day_within1_pct": 0.0,
-        "mae_min": 3.169,
-        "rmse_min": 4.376,
+        "mae_min": 3.168,
+        "rmse_min": 4.375,
         "max_err_min": 15,
-        "bias_min": -0.227,
-        "gt1_count": 4036,
+        "bias_min": -0.226,
+        "gt1_count": 4035,
         "per_prayer": {
           "fajr": {
             "exact_pct": 25.66,
@@ -781,9 +781,9 @@
             "mae_min": 6.556
           },
           "sunrise": {
-            "exact_pct": 46.03,
-            "within1_pct": 88.86,
-            "mae_min": 0.672
+            "exact_pct": 46.07,
+            "within1_pct": 88.94,
+            "mae_min": 0.664
           },
           "dhuhr": {
             "exact_pct": 6.39,
@@ -808,18 +808,18 @@
         }
       },
       "praytimes": {
-        "times": 6570,
-        "days": 1095,
+        "times": 6569,
+        "days": 1094,
         "exact_pct": 20.2,
-        "within1_pct": 45.77,
-        "within2_pct": 55.6,
+        "within1_pct": 45.78,
+        "within2_pct": 55.61,
         "day_exact_pct": 0.0,
         "day_within1_pct": 0.0,
-        "mae_min": 2.933,
-        "rmse_min": 4.242,
+        "mae_min": 2.932,
+        "rmse_min": 4.24,
         "max_err_min": 15,
-        "bias_min": -0.372,
-        "gt1_count": 3563,
+        "bias_min": -0.37,
+        "gt1_count": 3562,
         "per_prayer": {
           "fajr": {
             "exact_pct": 25.57,
@@ -827,9 +827,9 @@
             "mae_min": 6.577
           },
           "sunrise": {
-            "exact_pct": 43.2,
-            "within1_pct": 93.7,
-            "mae_min": 0.639
+            "exact_pct": 43.24,
+            "within1_pct": 93.78,
+            "mae_min": 0.63
           },
           "dhuhr": {
             "exact_pct": 26.58,
@@ -854,18 +854,18 @@
         }
       },
       "pyIslam": {
-        "times": 6570,
-        "days": 1095,
+        "times": 6569,
+        "days": 1094,
         "exact_pct": 19.39,
         "within1_pct": 43.84,
         "within2_pct": 53.49,
         "day_exact_pct": 0.0,
         "day_within1_pct": 0.0,
-        "mae_min": 3.089,
-        "rmse_min": 4.374,
+        "mae_min": 3.088,
+        "rmse_min": 4.373,
         "max_err_min": 16,
-        "bias_min": -0.376,
-        "gt1_count": 3690,
+        "bias_min": -0.375,
+        "gt1_count": 3689,
         "per_prayer": {
           "fajr": {
             "exact_pct": 24.11,
@@ -873,9 +873,9 @@
             "mae_min": 6.575
           },
           "sunrise": {
-            "exact_pct": 39.82,
-            "within1_pct": 83.2,
-            "mae_min": 0.804
+            "exact_pct": 39.85,
+            "within1_pct": 83.27,
+            "mae_min": 0.795
           },
           "dhuhr": {
             "exact_pct": 24.84,
@@ -900,18 +900,18 @@
         }
       },
       "aladhan_api": {
-        "times": 6570,
-        "days": 1095,
+        "times": 6569,
+        "days": 1094,
         "exact_pct": 21.63,
-        "within1_pct": 45.08,
-        "within2_pct": 54.05,
+        "within1_pct": 45.09,
+        "within2_pct": 54.06,
         "day_exact_pct": 0.0,
         "day_within1_pct": 0.0,
-        "mae_min": 3.063,
-        "rmse_min": 4.375,
+        "mae_min": 3.062,
+        "rmse_min": 4.374,
         "max_err_min": 15,
-        "bias_min": -0.373,
-        "gt1_count": 3608,
+        "bias_min": -0.372,
+        "gt1_count": 3607,
         "per_prayer": {
           "fajr": {
             "exact_pct": 25.57,
@@ -919,9 +919,9 @@
             "mae_min": 6.577
           },
           "sunrise": {
-            "exact_pct": 45.21,
-            "within1_pct": 88.4,
-            "mae_min": 0.687
+            "exact_pct": 45.25,
+            "within1_pct": 88.48,
+            "mae_min": 0.678
           },
           "dhuhr": {
             "exact_pct": 26.58,
@@ -1645,18 +1645,18 @@
   },
   "overall": {
     "mihrab_prayer": {
-      "times": 37668,
-      "days": 6278,
+      "times": 37667,
+      "days": 6277,
       "exact_pct": 76.94,
-      "within1_pct": 96.08,
+      "within1_pct": 96.09,
       "within2_pct": 99.9,
-      "day_exact_pct": 38.21,
-      "day_within1_pct": 90.27,
+      "day_exact_pct": 38.22,
+      "day_within1_pct": 90.28,
       "mae_min": 0.271,
-      "rmse_min": 0.596,
-      "max_err_min": 10,
+      "rmse_min": 0.594,
+      "max_err_min": 3,
       "bias_min": 0.037,
-      "gt1_count": 1475,
+      "gt1_count": 1474,
       "per_prayer": {
         "fajr": {
           "exact_pct": 78.78,
@@ -1664,9 +1664,9 @@
           "mae_min": 0.228
         },
         "sunrise": {
-          "exact_pct": 76.2,
-          "within1_pct": 95.48,
-          "mae_min": 0.286
+          "exact_pct": 76.21,
+          "within1_pct": 95.49,
+          "mae_min": 0.284
         },
         "dhuhr": {
           "exact_pct": 83.2,
@@ -1691,18 +1691,18 @@
       }
     },
     "adhanpy": {
-      "times": 37668,
-      "days": 6278,
+      "times": 37667,
+      "days": 6277,
       "exact_pct": 12.85,
       "within1_pct": 26.74,
-      "within2_pct": 47.71,
+      "within2_pct": 47.72,
       "day_exact_pct": 0.0,
       "day_within1_pct": 1.83,
       "mae_min": 4.506,
       "rmse_min": 10.539,
       "max_err_min": 121,
       "bias_min": -1.721,
-      "gt1_count": 27597,
+      "gt1_count": 27596,
       "per_prayer": {
         "fajr": {
           "exact_pct": 18.49,
@@ -1711,8 +1711,8 @@
         },
         "sunrise": {
           "exact_pct": 23.96,
-          "within1_pct": 48.95,
-          "mae_min": 1.973
+          "within1_pct": 48.96,
+          "mae_min": 1.972
         },
         "dhuhr": {
           "exact_pct": 15.94,
@@ -1737,8 +1737,8 @@
       }
     },
     "praytimes": {
-      "times": 37668,
-      "days": 6278,
+      "times": 37667,
+      "days": 6277,
       "exact_pct": 14.9,
       "within1_pct": 33.77,
       "within2_pct": 49.32,
@@ -1747,8 +1747,8 @@
       "mae_min": 3.82,
       "rmse_min": 8.831,
       "max_err_min": 121,
-      "bias_min": -2.542,
-      "gt1_count": 24947,
+      "bias_min": -2.541,
+      "gt1_count": 24946,
       "per_prayer": {
         "fajr": {
           "exact_pct": 18.62,
@@ -1756,9 +1756,9 @@
           "mae_min": 10.847
         },
         "sunrise": {
-          "exact_pct": 14.81,
-          "within1_pct": 46.16,
-          "mae_min": 2.103
+          "exact_pct": 14.82,
+          "within1_pct": 46.17,
+          "mae_min": 2.101
         },
         "dhuhr": {
           "exact_pct": 5.13,
@@ -1783,8 +1783,8 @@
       }
     },
     "pyIslam": {
-      "times": 37512,
-      "days": 6252,
+      "times": 37511,
+      "days": 6251,
       "exact_pct": 14.3,
       "within1_pct": 30.88,
       "within2_pct": 46.97,
@@ -1794,7 +1794,7 @@
       "rmse_min": 5.448,
       "max_err_min": 105,
       "bias_min": -1.873,
-      "gt1_count": 25929,
+      "gt1_count": 25928,
       "per_prayer": {
         "fajr": {
           "exact_pct": 15.61,
@@ -1804,7 +1804,7 @@
         "sunrise": {
           "exact_pct": 21.71,
           "within1_pct": 47.94,
-          "mae_min": 2.008
+          "mae_min": 2.006
         },
         "dhuhr": {
           "exact_pct": 4.91,
@@ -1829,18 +1829,18 @@
       }
     },
     "aladhan_api": {
-      "times": 37668,
-      "days": 6278,
+      "times": 37667,
+      "days": 6277,
       "exact_pct": 14.12,
       "within1_pct": 30.39,
       "within2_pct": 44.52,
       "day_exact_pct": 0.72,
       "day_within1_pct": 5.07,
-      "mae_min": 3.91,
+      "mae_min": 3.909,
       "rmse_min": 6.232,
       "max_err_min": 38,
       "bias_min": -1.795,
-      "gt1_count": 26222,
+      "gt1_count": 26221,
       "per_prayer": {
         "fajr": {
           "exact_pct": 18.62,
@@ -1849,8 +1849,8 @@
         },
         "sunrise": {
           "exact_pct": 26.54,
-          "within1_pct": 51.56,
-          "mae_min": 1.801
+          "within1_pct": 51.57,
+          "mae_min": 1.8
         },
         "dhuhr": {
           "exact_pct": 7.18,
@@ -1878,21 +1878,21 @@
   "speed_ms": {
     "1_day": {
       "mihrab_prayer": 0.016,
-      "adhanpy": 0.087,
-      "praytimes": 0.064,
-      "pyIslam": 0.019
+      "adhanpy": 0.092,
+      "praytimes": 0.071,
+      "pyIslam": 0.032
     },
     "365_days": {
-      "mihrab_prayer": 5.147,
-      "adhanpy": 32.972,
-      "praytimes": 23.879,
-      "pyIslam": 5.737
+      "mihrab_prayer": 5.671,
+      "adhanpy": 39.988,
+      "praytimes": 30.147,
+      "pyIslam": 6.592
     },
     "3650_days": {
-      "mihrab_prayer": 54.362,
-      "adhanpy": 359.447,
-      "praytimes": 267.412,
-      "pyIslam": 62.938
+      "mihrab_prayer": 63.797,
+      "adhanpy": 429.078,
+      "praytimes": 322.347,
+      "pyIslam": 79.685
     }
   },
   "temporal_independence_makkah": {

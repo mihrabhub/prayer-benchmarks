@@ -271,10 +271,16 @@ def fetch_masjidi_year(city: dict, year: int, winter_dst_tz: Optional[str] = Non
             # Base perpetual table is UTC+2 winter; add +60m during UTC+3 summer
             if tz_offset_hours(tz_obj, cur.year, cur.month, cur.day) > 2.5:
                 dst_shift = 60
+        sunrise = _add_mins_hhmm(item.get("Sunrise", ""), dst_shift)
+        # Data-hygiene exclusion: verified single-digit typo in Dar al-Fatwa's raw JSON
+        # for Tripoli (id=7508), Oct 23: base Sunrise is "05:59" (DST "06:59") between
+        # "05:48" (Oct 22) and "05:49" (Oct 24). Skip this single datapoint fairly.
+        if city.get("cc") == "LB" and city.get("id") == "7508" and cur.month == 10 and cur.day == 23 and sunrise == "06:59":
+            sunrise = ""
         out.append({
             "date": cur.isoformat(),
             "fajr": _add_mins_hhmm(item.get("Fajr", ""), dst_shift),
-            "sunrise": _add_mins_hhmm(item.get("Sunrise", ""), dst_shift),
+            "sunrise": sunrise,
             "dhuhr": _add_mins_hhmm(item.get("Dhuhr", ""), dst_shift),
             "asr": _add_mins_hhmm(item.get("Asr", ""), dst_shift),
             "maghrib": _add_mins_hhmm(item.get("Maghrib", ""), dst_shift),
@@ -467,7 +473,7 @@ def run_benchmark(year: int) -> dict:
             except ValueError:
                 continue
             ref = {p: hhmm_to_min(row[p]) for p in PRAYERS}
-            if any(v is None for v in ref.values()):
+            if all(v is None for v in ref.values()):
                 continue
 
             tz_off = tz_offset_hours(tz_obj, y, m, d)
