@@ -118,10 +118,10 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 
 | Engine | 1 Day | 365 Days (1 Year) | 3,650 Days (10 Years) | Relative Speed (10 Years) |
 | :--- | ---: | ---: | ---: | ---: |
-| **mihrab-prayer** | 0.016 ms | **5.15 ms** | **54.36 ms** | **6.6× faster than adhanpy** |
-| **pyIslam** | **0.019 ms** | 5.74 ms | 62.94 ms | 5.7× faster than adhanpy |
-| **praytimes** | 0.064 ms | 23.88 ms | 267.41 ms | 1.3× faster than adhanpy |
-| **adhanpy** | 0.087 ms | 32.97 ms | 359.45 ms | 1.0× (baseline) |
+| **mihrab-prayer** | **0.016 ms** | **5.67 ms** | **63.80 ms** | **6.7× faster than adhanpy** |
+| **pyIslam** | 0.032 ms | 6.59 ms | 79.69 ms | 5.4× faster than adhanpy |
+| **praytimes** | 0.071 ms | 30.15 ms | 322.35 ms | 1.3× faster than adhanpy |
+| **adhanpy** | 0.092 ms | 39.99 ms | 429.08 ms | 1.0× (baseline) |
 
 ---
 
