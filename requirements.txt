@@ -1,4 +1,4 @@
-mihrab-prayer>=2.0.0
+mihrab-prayer>=3.0.0
 adhanpy>=1.0.5
 praytimes>=2.3.1
 islam>=2.2.0

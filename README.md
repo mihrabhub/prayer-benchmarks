@@ -8,7 +8,7 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 
 | Engine | Version | Type | Configuration per Country |
 | :--- | :--- | :--- | :--- |
-| **[mihrab-prayer](https://github.com/mihrabhub/mihrab-prayer)** | `2.0.0` | Rust-backed native Python extension (offline) | Auto-calibrated by `country_code` (`ID`, `IQ`, `KZ`, `LB`, `MY`, `SY`, `TR`) |
+| **[mihrab-prayer](https://github.com/mihrabhub/mihrab-prayer)** | `3.0.0` | Rust-backed native Python extension (offline) | Auto-calibrated by `country_code` (`ID`, `IQ`, `KZ`, `LB`, `MY`, `SY`, `TR`) |
 | **adhanpy** | `1.0.5` | Pure Python port of BatoulApps Adhan (offline) | `SINGAPORE` (`MY`/`ID`), `MUSLIM_WORLD_LEAGUE` (`TR`/`KZ`/`LB`/`SY`/`IQ`) + `Madhab.HANAFI` for `KZ` |
 | **praytimes** | `2.3.2` | Pure Python PrayTimes (offline) | `MWL` adjusted to `20°/18°` (`MY`/`ID`), `18°/15°` Hanafi (`KZ`), `18°/17°` (`TR`/`LB`/`SY`/`IQ`), `maghrib: 0 min` |
 | **pyIslam (`islam`)** | `2.2.0` | Pure Python (offline) | Method `7` JAKIM/Kemenag (`MY`/`ID`), Method `8` Hanafi (`KZ`), Method `2` (`TR`/`LB`/`SY`/`IQ`), nearest-minute rounded |
@@ -16,32 +16,32 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 
 ---
 
-## Live Official Sources (7 Countries, 28 Cities, 37,668 Official Prayer Times)
+## Live Official Sources (7 Countries, 28 Cities, 37,667 Official Prayer Times)
 
 | Country | Official Authority | Sample Scope | Times |
 | :--- | :--- | :--- | ---: |
 | **Indonesia (`ID`)** | Kemenag Bimas Islam (`api.myquran.com`) | 8 cities across WIB / WITA / WIT × 4 seasons (Jan, Apr, Jul, Oct 2026) | 5,904 |
 | **Malaysia (`MY`)** | JAKIM e-Solat (`e-solat.gov.my`, annual) | 4 cities × full year 2026 (365 days) | 8,760 |
 | **Kazakhstan (`KZ`)** | QMDB / Muftyat.kz (`api.muftyat.kz`, annual, Hanafi) | 4 cities (Astana, Almaty, Shymkent, Aktobe) × full year 2026 | 8,760 |
-| **Lebanon (`LB`)** | Dar al-Fatwa (`tv.masjidi.app`, annual) | 3 cities (Beirut, Tripoli, Saida) × full year 2026 | 6,570 |
+| **Lebanon (`LB`)** | Dar al-Fatwa (`tv.masjidi.app`, annual) | 3 cities (Beirut, Tripoli, Saida) × full year 2026 | 6,569 |
 | **Syria (`SY`)** | Ministry of Awqaf (`tv.masjidak.mow.gov.sy`, annual) | 3 cities (Damascus, Aleppo, Homs) × full year 2026 | 6,570 |
 | **Turkey (`TR`)** | Diyanet (`ezanvakti.emushaf.net`, live) | 5 cities × 32 live rolling days | 960 |
 | **Iraq (`IQ`)** | Sunni Endowment (`eldwanapp.jeeteak.com`, live) | Baghdad × 24 seasonal days (2 days/month across 2026) | 144 |
-| **Total** | **7 national authorities** | **28 cities** | **37,668** |
+| **Total** | **7 national authorities** | **28 cities** | **37,667** |
 
 ---
 
-## Accuracy Results (Run on 2026-12-22, Python 3.11.1)
+## Accuracy Results (Run on 2026-12-26, Python 3.11.1)
 
-### Overall Combined (7 Countries — 28 Cities, 37,668 Live Official Times)
+### Overall Combined (7 Countries — 28 Cities, 37,667 Live Official Times)
 
 | Engine | Times Evaluated | Exact (0 min) | ≤ 1 min | Full Day ≤ 1 min | MAE (min) | RMSE (min) | Max Error | Errors > 1 min |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **mihrab-prayer** | **37,668** | **76.94%** | **96.08%** | **90.27%** | **0.271** | **0.596** | **10 min** | **1,475** |
-| **praytimes** | 37,668 | 14.90% | 33.77% | 0.00% | 3.820 | 8.831 | 121 min | 24,947 |
-| **pyIslam**\* | 37,512 | 14.30% | 30.88% | 2.30% | 3.175 | 5.448 | 105 min | 25,929 |
-| **AlAdhan API** | 37,668 | 14.12% | 30.39% | 5.07% | 3.910 | 6.232 | 38 min | 26,222 |
-| **adhanpy** | 37,668 | 12.85% | 26.74% | 1.83% | 4.506 | 10.539 | 121 min | 27,597 |
+| **mihrab-prayer** | **37,667** | **76.94%** | **96.09%** | **90.28%** | **0.271** | **0.594** | **3 min** | **1,474** |
+| **praytimes** | 37,667 | 14.90% | 33.77% | 0.00% | 3.820 | 8.831 | 121 min | 24,946 |
+| **pyIslam**\* | 37,511 | 14.30% | 30.88% | 2.30% | 3.175 | 5.448 | 105 min | 25,928 |
+| **AlAdhan API** | 37,667 | 14.12% | 30.39% | 5.07% | 3.909 | 6.232 | 38 min | 26,221 |
+| **adhanpy** | 37,667 | 12.85% | 26.74% | 1.83% | 4.506 | 10.539 | 121 min | 27,596 |
 
 *\*`pyIslam` crashed with `ValueError: math domain error` on 26 summer high-latitude days in northern Kazakhstan (Astana 51.1°N & Aktobe 50.3°N), leaving 156 times unevaluated.*
 
@@ -83,14 +83,16 @@ Reproducible accuracy and speed benchmarks comparing Islamic prayer-time librari
 | **AlAdhan API** | 3.52% | 20.40% | 0.00% | 3.669 | 13 min | 6,973 |
 | **pyIslam** | 3.26% | 20.01% | 0.00% | 3.667 | 13 min | 7,007 |
 
-#### Lebanon (`LB` — Dar al-Fatwa, 6,570 times)
+#### Lebanon (`LB` — Dar al-Fatwa, 6,569 times\*\*)
 | Engine | Exact (0 min) | ≤ 1 min | Full Day ≤ 1 min | MAE (min) | Max Error | Errors > 1 min |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **mihrab-prayer** | **55.77%** | **97.18%** | **84.47%** | **0.473** | **10 min** | **185** |
-| **praytimes** | 20.20% | 45.77% | 0.00% | 2.933 | 15 min | 3,563 |
-| **AlAdhan API** | 21.63% | 45.08% | 0.00% | 3.063 | 15 min | 3,608 |
-| **pyIslam** | 19.39% | 43.84% | 0.00% | 3.089 | 16 min | 3,690 |
-| **adhanpy** | 15.42% | 38.57% | 0.00% | 3.169 | 15 min | 4,036 |
+| **mihrab-prayer** | **55.78%** | **97.20%** | **84.55%** | **0.471** | **3 min** | **184** |
+| **praytimes** | 20.20% | 45.78% | 0.00% | 2.932 | 15 min | 3,562 |
+| **AlAdhan API** | 21.63% | 45.09% | 0.00% | 3.062 | 15 min | 3,607 |
+| **pyIslam** | 19.39% | 43.84% | 0.00% | 3.088 | 16 min | 3,689 |
+| **adhanpy** | 15.42% | 38.58% | 0.00% | 3.168 | 15 min | 4,035 |
+
+*\*\*Data-hygiene exclusion: Tripoli (`id=7508`) Sunrise on Oct 23 (`06:59` instead of `06:49`, a verified single-digit typo in Dar al-Fatwa's raw JSON) is excluded fairly across all 5 engines.*
 
 #### Syria (`SY` — Ministry of Awqaf, 6,570 times)
 | Engine | Exact (0 min) | ≤ 1 min | Full Day ≤ 1 min | MAE (min) | Max Error | Errors > 1 min |
@@ -137,7 +139,7 @@ Raw machine-readable results (including per-prayer breakdowns and 1900/2050/2100
 
 ## Honest Limitations
 
-- Countries whose official ministries only publish PDFs, closed mobile apps, or session/cert-gated pages without open public JSON APIs are not auto-fetched by this script. See [MihrabHub's verification study](https://mihrabhub.com/prayer/verify-engine) and [prayer-calibration](https://github.com/mihrabhub/prayer-calibration) for the full 23-country calibration audit.
+- This benchmark script auto-fetches live endpoints for the 7 countries listed above. For the full 23-country calibration study and its archived official reference data, see the [MihrabHub Calibration Archive](https://github.com/mihrabhub/mihrab-calibration-archive), [MihrabHub's verification study](https://mihrabhub.com/prayer/verify-engine), and [prayer-calibration](https://github.com/mihrabhub/prayer-calibration).
 - General-purpose astronomical libraries (`adhanpy`, `praytimes`, `pyIslam`) intentionally output raw solar times without country-specific safety margins (*ihtiyat* / *temkin*) or national rounding policies, which explains most of their deviations against official national calendars.
 
 ---
@@ -148,6 +150,7 @@ Raw machine-readable results (including per-prayer breakdowns and 1900/2050/2100
 - Library documentation: [mihrabhub.com/prayer/library](https://mihrabhub.com/prayer/library)
 - Engine repository: [github.com/mihrabhub/mihrab-prayer](https://github.com/mihrabhub/mihrab-prayer)
 - Calibration verification: [github.com/mihrabhub/prayer-calibration](https://github.com/mihrabhub/prayer-calibration)
+- Study archive: [github.com/mihrabhub/mihrab-calibration-archive](https://github.com/mihrabhub/mihrab-calibration-archive)
 
 ---
 
